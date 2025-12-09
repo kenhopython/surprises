@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>不斷遞增的浪漫訊息</title>
+    <style>
+        /* 基礎樣式和布局 */
+        body {
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        h1 {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #6a5acd;
+            z-index: 1;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        /* 彈窗樣式 */
+        .custom-popup {
+            position: absolute;
+            width: 200px;
+            height: 60px;
+            box-sizing: border-box;
+            border: 1px solid #b0b0b0;
+            border-radius: 8px;
+            box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.3);
+            padding: 10px;
+            text-align: center;
+            line-height: 1.2;
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            z-index: 10;
+            overflow: hidden;
+
+            /* 模擬標題欄的風格 */
+            background-color: #ffffff;
+            border-top: 25px solid rgba(190, 190, 255, 0.9); /* 標題欄顏色 */
+            padding-top: 20px; /* 騰出標題欄的空間 */
+            cursor: default;
+
+            /* 動畫設置 */
+            opacity: 0;
+            transform: scale(0.7);
+            animation: fadeInScale 0.6s forwards ease-out;
+        }
+
+        /* 動畫樣式 */
+        @keyframes fadeInScale {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        .custom-popup strong {
+    font-weight: 900; /* 將粗體強度設為最高級別 */
+    font-size: 1.1em; /* 讓文字稍微大一點 */
+    color: #000; /* 確保文字顏色為純黑 */
+}
+    </style>
+</head>
+<body>
+
+    <h1>💌 聖誕快樂 💌</h1>
+
+    <script>
+        // 你提供的浪漫訊息列表
+        const messages = [
+            '每天都要元氣滿滿 😊',
+            '記得吃水果 🍎',
+            '保持好心情 ✨',
+            '好好愛自己 💖',
+            '我想你您了 💬',
+            '夢想成真 🌟',
+            '期待下一次見面 👋',
+            '金榜題名 ✍️',
+            '順順利利 👍',
+            '早點休息 😴',
+            '愿所有煩惱都消失 💨',
+            '别熬夜 🌙',
+            '今天過得開心嘛 😄',
+            '天冷了，多穿衣服 🧣',
+            '早點休息 🛌'
+        ];
+
+        // --- 配置參數 ---
+        const MAX_POPUPS = 200; // 彈窗的數量上限
+        const GENERATION_INTERVAL = 100; // 生成新彈窗的時間間隔 (毫秒)
+        // ------------------
+
+        let currentPopupCount = 0;
+        const body = document.body;
+
+        function createRandomPopup() {
+            const screenWidth = window.innerWidth;
+            const screenHeight = window.innerHeight;
+
+            // 1. 創建一個 DIV 元素作為彈窗
+            const popup = document.createElement('div');
+            popup.className = 'custom-popup';
+
+            // 2. 隨機選擇一條訊息，並將其作為彈窗內容
+            const message = messages[Math.floor(Math.random() * messages.length)];
+
+            // **核心修改：移除了模擬標題欄文字的 DIV 元素。**
+            // 彈窗內容直接是你的浪漫訊息
+            popup.innerHTML = `
+                <div style="margin-top: -10px;">
+                    <strong>${message}</strong>
+                </div>
+            `;
+
+            // 3. 隨機設置位置 (X, Y 坐標)
+            const popupWidth = 200;
+            const popupHeight = 85;
+
+            const randomX = Math.random() * (screenWidth - popupWidth - 20);
+            const randomY = Math.random() * (screenHeight - popupHeight - 20);
+
+            popup.style.left = `${randomX}px`;
+            popup.style.top = `${randomY}px`;
+
+            // 4. 隨機背景顏色 (模擬標題欄顏色變化)
+            const randomHue = Math.floor(Math.random() * 360);
+            popup.style.borderTopColor = `hsl(${randomHue}, 70%, 85%)`;
+
+            // 5. 添加到頁面
+            body.appendChild(popup);
+            currentPopupCount++;
+        }
+
+
+        // 設置定時器，持續不斷地生成彈窗
+        document.addEventListener('DOMContentLoaded', () => {
+            const popupGenerator = setInterval(() => {
+
+                // 檢查是否達到數量上限
+                if (currentPopupCount >= MAX_POPUPS) {
+                    clearInterval(popupGenerator); // 停止定時器
+                    console.log(`已達到最大彈窗數量：${MAX_POPUPS}`);
+
+                    setTimeout(() => {
+                        alert(`所有 ${MAX_POPUPS} 條訊息已發送完畢！💕`);
+                    }, 1000);
+                    return;
+                }
+
+                // 創建一個新的彈窗
+                createRandomPopup();
+            }, GENERATION_INTERVAL); // 每隔 GENERATION_INTERVAL 毫秒生成一個
+        });
+    </script>
+
+</body>
+</html>
